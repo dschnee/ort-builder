@@ -19,9 +19,9 @@ CMake v2.6+
 2. Create a [virtual environment](https://packaging.python.org/tutorials/installing-packages/#creating-virtual-environments) and activate it
 
 windows
-```bash
-$ py -3 -m venv venv
-$ source ./venv/Scripts/activate`
+```powershell
+python -m venv venv
+.\venv\Scripts\Activate.ps1
 ```
 
 mac/linux

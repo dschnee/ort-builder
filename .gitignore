@@ -8,4 +8,4 @@ model/*
 libs
 onnxruntime.xcframework
 *.a
-
+third_party_cache/
