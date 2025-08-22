@@ -223,7 +223,16 @@ $args = @(
   "--cmake_extra_defines","CMAKE_CXX_STANDARD=17",
   "--cmake_extra_defines","CMAKE_CXX_STANDARD_REQUIRED=ON",
   "--cmake_extra_defines","CMAKE_CXX_EXTENSIONS=OFF",
-  "--cmake_extra_defines","CMAKE_CXX_FLAGS=/Zc:__cplusplus",
+
+  # Global/init flags
+  "--cmake_extra_defines","CMAKE_CXX_FLAGS_INIT=/std:c++17 /Zc:__cplusplus /permissive-",
+  "--cmake_extra_defines","CMAKE_CXX_FLAGS=/std:c++17 /Zc:__cplusplus /permissive-",
+
+  # Per-config overrides (VS generator emits these separately)
+  "--cmake_extra_defines","CMAKE_CXX_FLAGS_DEBUG=/std:c++17 /Zc:__cplusplus /permissive-",
+  "--cmake_extra_defines","CMAKE_CXX_FLAGS_RELEASE=/std:c++17 /Zc:__cplusplus /permissive-",
+  "--cmake_extra_defines","CMAKE_CXX_FLAGS_RELWITHDEBINFO=/std:c++17 /Zc:__cplusplus /permissive-",
+  "--cmake_extra_defines","CMAKE_CXX_FLAGS_MINSIZEREL=/std:c++17 /Zc:__cplusplus /permissive-",
 
   # Use local Eigen & ONNX sources
   "--cmake_extra_defines","FETCHCONTENT_SOURCE_DIR_EIGEN=$EigenSrc",
@@ -239,6 +248,7 @@ $args = @(
 )
 
 Write-Host "[INFO] Running onnxruntime\build.bat ..."
+$env:CL = "/std:c++17 /Zc:__cplusplus /permissive- $env:CL"
 & $buildBat @args
 if ($LASTEXITCODE -ne 0) { throw "[ERROR] onnxruntime\build.bat failed with exit code $LASTEXITCODE." }
 
